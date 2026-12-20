@@ -1,0 +1,36 @@
+.grid {
+  position: relative;
+}
+
+.results,
+.skeletons {
+  display: contents;
+}
+
+.results[data-visible="true"] > * {
+  animation: content-arrive 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.results[data-visible="true"] > *:nth-child(2) { animation-delay: 35ms; }
+.results[data-visible="true"] > *:nth-child(3) { animation-delay: 70ms; }
+.results[data-visible="true"] > *:nth-child(4) { animation-delay: 105ms; }
+.results[data-visible="true"] > *:nth-child(5) { animation-delay: 140ms; }
+
+.skeletons > * {
+  transition: opacity 260ms ease, transform 320ms ease;
+}
+
+.skeletons[data-exiting="true"] > * {
+  opacity: 0;
+  transform: translateY(5px) scale(0.985);
+}
+
+@keyframes content-arrive {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .results[data-visible="true"] > * { animation: none; }
+  .skeletons > * { transition: none; }
+}

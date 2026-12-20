@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
+import styles from "./theme-toggle.module.css";
 
 type Theme = "light" | "dark";
 
 export default function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
   const [ready, setReady] = useState(false);
+  const [squash, setSquash] = useState(false);
 
   useEffect(() => {
     const stored = window.localStorage.getItem("portfolio-theme");
@@ -22,6 +24,7 @@ export default function ThemeToggle() {
     window.localStorage.setItem("portfolio-theme", next);
     document.documentElement.dataset.theme = next;
     setTheme(next);
+    setSquash(true);
   };
 
   return (
@@ -33,8 +36,12 @@ export default function ThemeToggle() {
       aria-pressed={theme === "dark"}
       title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
       data-ready={ready ? "true" : "false"}
+      data-animating={squash ? "true" : "false"}
+      onAnimationEnd={() => setSquash(false)}
     >
-      {theme === "dark" ? <Sun size={15} strokeWidth={1.7} /> : <Moon size={15} strokeWidth={1.7} />}
+      <span className={styles.motion} aria-hidden="true">
+        {theme === "dark" ? <Sun size={15} strokeWidth={1.7} /> : <Moon size={15} strokeWidth={1.7} />}
+      </span>
       <span>{theme === "dark" ? "LIGHT MODE" : "DARK MODE"}</span>
     </button>
   );

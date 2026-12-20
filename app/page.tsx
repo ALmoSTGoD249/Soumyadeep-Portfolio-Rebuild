@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useState, useRef, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { motion, type Variants } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Radio, Cpu, Layers3, MapPin, Terminal as TerminalIcon } from "lucide-react";
 import SystemStatus from "./components/system-status";
+import MagneticButton from "./components/magnetic-button";
 
 const featured = [
   {
@@ -43,6 +44,8 @@ export default function Home() {
   const visibleFeatured = featured;
 
   const [menuOpen, setMenuOpen] = useState(false);
+  const navRef = useRef<HTMLElement>(null);
+  const menuOrigin = useRef({ x: 50, y: 0 });
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
   const [activeTech, setActiveTech] = useState("Azure");
@@ -50,6 +53,18 @@ export default function Home() {
   const [terminalHistory, setTerminalHistory] = useState<string[]>(["SoumyadeepOS [Version 1.0]", "Type 'help' to explore this portfolio."]);
   const [terminalOpen, setTerminalOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
+  const toggleMenu = (event: ReactPointerEvent<HTMLButtonElement> | React.MouseEvent<HTMLButtonElement>) => {
+    const nav = navRef.current;
+    if (nav) {
+      const bounds = nav.getBoundingClientRect();
+      menuOrigin.current = event.detail === 0
+        ? { x: bounds.width / 2, y: 0 }
+        : { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+      nav.style.setProperty("--menu-origin-x", `${menuOrigin.current.x}px`);
+      nav.style.setProperty("--menu-origin-y", `${menuOrigin.current.y}px`);
+    }
+    setMenuOpen((open) => !open);
+  };
   const technologies = [
     { name: "Azure", group: "CLOUD PLATFORM", detail: "Cloud platform operations, Azure fundamentals and infrastructure services. Current professional focus.", related: [] },
     { name: "DevOps", group: "DELIVERY & AUTOMATION", detail: "CI/CD concepts, deployment workflows, operational automation and repeatable delivery practices.", related: [] },
@@ -149,8 +164,8 @@ export default function Home() {
     <main id="main-content">
       <div className="scroll-progress" aria-hidden="true" />
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <div className="topline"><span>SM<span className="topline-dot">.</span></span><span>KOLKATA, INDIA <i /> OPEN TO CLOUD / PLATFORM ROLES NOW</span><a className="topline-contact" href="mailto:soumadeepmaity2@gmail.com">CONTACT <ArrowUpRight size={12}/></a><button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen} aria-controls="primary-nav">{menuOpen ? <X size={19}/> : <Menu size={19}/>}</button></div>
-      <nav id="primary-nav" className={menuOpen ? "nav open" : "nav"}>
+      <div className="topline"><span>SM<span className="topline-dot">.</span></span><span>KOLKATA, INDIA <i /> OPEN TO CLOUD / PLATFORM ROLES NOW</span><a className="topline-contact" href="mailto:soumadeepmaity2@gmail.com">CONTACT <ArrowUpRight size={12}/></a><button className="menu-toggle" type="button" onClick={toggleMenu} aria-label="Toggle menu" aria-expanded={menuOpen} aria-controls="primary-nav">{menuOpen ? <X size={19}/> : <Menu size={19}/>}</button></div>
+      <nav ref={navRef} id="primary-nav" className={menuOpen ? "nav open" : "nav"}>
         <a className="wordmark" href="#top" onClick={closeMenu}>Soumyadeep Maity<span>®</span></a>
         <div className="navlinks">
           <a href="#work" onClick={closeMenu}>WORK <span>01</span></a>
@@ -158,7 +173,7 @@ export default function Home() {
           <a href="#about" onClick={closeMenu}>ABOUT <span>03</span></a>
           <a href="#contact" onClick={closeMenu}>CONTACT <span>04</span></a>
         </div>
-        <a className="nav-cta" href="mailto:soumadeepmaity2@gmail.com">LET’S TALK <ArrowUpRight size={14}/></a>
+        <MagneticButton className="nav-cta" href="mailto:soumadeepmaity2@gmail.com" strength={5} maxTilt={3}>LET’S TALK <ArrowUpRight size={14}/></MagneticButton>
       </nav>
 
       <section className="hero" id="top" onPointerMove={moveHeroParallax} onPointerLeave={resetHeroParallax}>
@@ -173,7 +188,7 @@ export default function Home() {
           </motion.div>
         </div>
         <div className="hero-bottom">
-          <div className="hero-intro"><p>I’m Soumyadeep, an Associate System Engineer at TCS focused on Azure DevOps, cloud platforms and building useful software end to end.</p><div className="hero-actions"><a className="hero-primary" href="#work">VIEW WORK <ArrowDownRight size={16}/></a><a className="hero-secondary" href="/Soumyadeep-Maity-CV.pdf" target="_blank" rel="noreferrer">DOWNLOAD CV <ArrowUpRight size={15}/></a></div></div>
+          <div className="hero-intro"><p>I’m Soumyadeep, an Associate System Engineer at TCS focused on Azure DevOps, cloud platforms and building useful software end to end.</p><div className="hero-actions"><MagneticButton className="hero-primary" href="#work" strength={7} maxTilt={4}>VIEW WORK <ArrowDownRight size={16}/></MagneticButton><MagneticButton className="hero-secondary" href="/Soumyadeep-Maity-CV.pdf" target="_blank" rel="noreferrer" strength={7} maxTilt={4}>DOWNLOAD CV <ArrowUpRight size={15}/></MagneticButton></div></div>
           <a className="round-link" href="#work" aria-label="Explore selected work"><ArrowDownRight size={22}/></a>
           <span className="hero-scroll">SCROLL TO EXPLORE <span>↓</span></span>
         </div>
@@ -305,6 +320,7 @@ export default function Home() {
                     onClick={() => setActiveTech(tech.name)}
                     aria-pressed={activeTech === tech.name}
                   >
+                    {activeTech === tech.name && <motion.span className="tech-selection-pill" layoutId="tech-selection-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} aria-hidden="true" />}
                     {tech.name}
                   </button>
                 </div>

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Activity, RefreshCw, Server, ShieldCheck } from "lucide-react";
+import styles from "./system-status.module.css";
 
 type ServiceState = {
   id: string;
@@ -22,6 +23,7 @@ export default function SystemStatus() {
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState(false);
+  const [showSkeleton, setShowSkeleton] = useState(true);
 
   const refresh = useCallback(async (manual = false) => {
     if (manual) setRefreshing(true);
@@ -45,6 +47,15 @@ export default function SystemStatus() {
     return () => window.clearInterval(interval);
   }, [refresh]);
 
+  useEffect(() => {
+    if (loading) {
+      setShowSkeleton(true);
+      return;
+    }
+    const timeout = window.setTimeout(() => setShowSkeleton(false), 280);
+    return () => window.clearTimeout(timeout);
+  }, [loading]);
+
   const services = payload?.services ?? [];
   const online = services.filter((service) => service.status === "online").length;
   const offline = services.filter((service) => service.status === "offline").length;
@@ -61,7 +72,8 @@ export default function SystemStatus() {
           <RefreshCw size={14} className={refreshing ? "is-spinning" : ""}/><span>{refreshing ? "CHECKING" : "REFRESH"}</span>
         </button>
       </div>
-      <div className="system-status-grid">
+      <div className={`system-status-grid ${styles.grid}`} data-loading={loading ? "true" : "false"}>
+        <div className={styles.results} data-visible={!loading && services.length > 0 ? "true" : "false"}>
         {services.map((service) => (
           <div className="system-service" key={service.id}>
             <div className="system-service-head">
@@ -73,8 +85,11 @@ export default function SystemStatus() {
             <p>{service.detail}</p>
           </div>
         ))}
-        {loading && services.length === 0 && [1, 2, 3, 4, 5].map((item) => <div className="system-service system-service-loading" key={item}><i/><i/><i/></div>)}
         {error && <div className="system-status-error">The status endpoint could not be reached. Try refreshing in a moment.</div>}
+        </div>
+        {showSkeleton && services.length === 0 && <div className={styles.skeletons} data-exiting={!loading ? "true" : "false"} aria-hidden="true">
+          {[1, 2, 3, 4, 5].map((item) => <div className="system-service system-service-loading" key={item}><i/><i/><i/></div>)}
+        </div>}
       </div>
       <div className="system-status-foot">
         <span><ShieldCheck size={13}/> READ-ONLY · PUBLIC-SAFE TELEMETRY</span>

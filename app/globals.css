@@ -2856,3 +2856,13 @@ small { font-size: max(10px, .8em); }
     will-change: auto;
   }
 }
+
+/* Mobile menu expands from the toggle's last pointer origin. */
+@media(max-width:800px){
+  .nav{clip-path:circle(0 at var(--menu-origin-x,50%) var(--menu-origin-y,0));transition:clip-path .42s cubic-bezier(.2,.75,.25,1);}
+  .nav.open{clip-path:circle(160% at var(--menu-origin-x,50%) var(--menu-origin-y,0));}
+}
+.tech-constellation .tech-node{position:relative;isolation:isolate;}
+.tech-selection-pill{position:absolute;inset:-1px;border-radius:inherit;background:var(--dark);z-index:-1;pointer-events:none;}
+.tech-node.active{background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:var(--paper)!important;}
+@media(prefers-reduced-motion:reduce){.nav{transition:none!important;}}
