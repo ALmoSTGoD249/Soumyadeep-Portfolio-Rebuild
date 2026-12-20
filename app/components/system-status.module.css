@@ -2,6 +2,37 @@
   position: relative;
 }
 
+.statusIcon {
+  transition: color 240ms ease, background-color 240ms ease, transform 240ms ease;
+}
+
+.statusIcon[data-healthy="true"] {
+  color: var(--accent, #a8bc92);
+  transform: scale(1.04);
+}
+
+.metrics {
+  display: flex;
+  gap: 12px;
+  margin-top: 5px;
+  color: var(--muted, #8b929d);
+  font-size: 9px;
+  letter-spacing: .08em;
+}
+
+.metrics b {
+  display: inline-block;
+  margin-left: 3px;
+  color: var(--foreground, #f3f4f6);
+  font-size: 11px;
+  animation: number-pop 280ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.errorShake {
+  display: inline-block;
+  animation: error-shake 360ms ease-in-out both;
+}
+
 .results,
 .skeletons {
   display: contents;
@@ -30,7 +61,21 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes number-pop {
+  from { opacity: 0; transform: translateY(4px) scale(.82); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes error-shake {
+  0%, 100% { transform: translateX(0); }
+  22% { transform: translateX(-3px); }
+  48% { transform: translateX(3px); }
+  72% { transform: translateX(-2px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .results[data-visible="true"] > * { animation: none; }
   .skeletons > * { transition: none; }
+  .statusIcon { transition: none; }
+  .metrics b, .errorShake { animation: none; }
 }

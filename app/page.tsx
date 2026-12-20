@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import { useEffect, useState, useRef, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
-import { motion, type Variants } from "framer-motion";
+import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Radio, Cpu, Layers3, MapPin, Terminal as TerminalIcon } from "lucide-react";
 import SystemStatus from "./components/system-status";
 import MagneticButton from "./components/magnetic-button";
+import CopyFeedback from "./components/copy-feedback";
 
 const featured = [
   {
@@ -45,23 +46,23 @@ export default function Home() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
-  const menuOrigin = useRef({ x: 50, y: 0 });
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
   const [activeTech, setActiveTech] = useState("Azure");
   const [terminalInput, setTerminalInput] = useState("");
   const [terminalHistory, setTerminalHistory] = useState<string[]>(["SoumyadeepOS [Version 1.0]", "Type 'help' to explore this portfolio."]);
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const [terminalClearing, setTerminalClearing] = useState(false);
   const closeMenu = () => setMenuOpen(false);
   const toggleMenu = (event: ReactPointerEvent<HTMLButtonElement> | React.MouseEvent<HTMLButtonElement>) => {
     const nav = navRef.current;
     if (nav) {
       const bounds = nav.getBoundingClientRect();
-      menuOrigin.current = event.detail === 0
+      const origin = event.detail === 0
         ? { x: bounds.width / 2, y: 0 }
         : { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
-      nav.style.setProperty("--menu-origin-x", `${menuOrigin.current.x}px`);
-      nav.style.setProperty("--menu-origin-y", `${menuOrigin.current.y}px`);
+      nav.style.setProperty("--menu-origin-x", `${origin.x}px`);
+      nav.style.setProperty("--menu-origin-y", `${origin.y}px`);
     }
     setMenuOpen((open) => !open);
   };
@@ -92,6 +93,18 @@ export default function Home() {
     const response = responses[command] ?? `Command not found: ${command}. Type 'help' to see available commands.`;
     setTerminalHistory((history) => command === "clear" ? ["Terminal cleared. Type 'help' to continue."] : [...history, `visitor@portfolio:~$ ${command}`, response]);
     setTerminalInput("");
+  };
+
+  const submitTerminalCommand = (raw: string) => {
+    if (!raw.trim()) {
+      runTerminalCommand(raw);
+      return;
+    }
+    setTerminalClearing(true);
+    window.setTimeout(() => {
+      runTerminalCommand(raw);
+      setTerminalClearing(false);
+    }, 150);
   };
 
   const moveHeroParallax = (event: ReactPointerEvent<HTMLElement>) => {
@@ -129,7 +142,7 @@ export default function Home() {
 
   useEffect(() => {
     const revealTargets = document.querySelectorAll<HTMLElement>(
-      ".manifesto-text, .section-heading, .dark-inner > p, .about-grid, .experience-grid, .capability, .archive-head, .footer-top, footer h2"
+      ".manifesto-text, .section-heading, .dark-inner > p, .about-grid, .experience-grid, .capability, .archive-head, .footer-top, footer h2, .project-meta > span:first-child, .capability > span"
     );
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -141,7 +154,8 @@ export default function Home() {
     }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
     revealTargets.forEach((element, index) => {
       element.classList.add("scroll-reveal");
-      element.style.setProperty("--reveal-delay", `${Math.min(index % 3, 2) * 90}ms`);
+      const isNumber = element.matches(".project-meta > span:first-child, .capability > span");
+      element.style.setProperty("--reveal-delay", `${isNumber ? Math.min(index % 3, 2) * 110 : Math.min(index % 3, 2) * 90}ms`);
       observer.observe(element);
     });
 
@@ -164,7 +178,7 @@ export default function Home() {
     <main id="main-content">
       <div className="scroll-progress" aria-hidden="true" />
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <div className="topline"><span>SM<span className="topline-dot">.</span></span><span>KOLKATA, INDIA <i /> OPEN TO CLOUD / PLATFORM ROLES NOW</span><a className="topline-contact" href="mailto:soumadeepmaity2@gmail.com">CONTACT <ArrowUpRight size={12}/></a><button className="menu-toggle" type="button" onClick={toggleMenu} aria-label="Toggle menu" aria-expanded={menuOpen} aria-controls="primary-nav">{menuOpen ? <X size={19}/> : <Menu size={19}/>}</button></div>
+      <div className="topline"><span>SM<span className="topline-dot">.</span></span><span>KOLKATA, INDIA <i /> OPEN TO CLOUD / PLATFORM ROLES NOW</span><a className="topline-contact" href="mailto:soumadeepmaity2@gmail.com">CONTACT <ArrowUpRight size={12}/></a><button className="menu-toggle" type="button" onClick={toggleMenu} aria-label="Toggle menu" aria-expanded={menuOpen} aria-controls="primary-nav"><AnimatePresence mode="wait" initial={false}><motion.span className="menu-icon" key={menuOpen ? "close" : "menu"} initial={{ opacity: 0, rotate: menuOpen ? -45 : 45, scale: .82 }} animate={{ opacity: 1, rotate: 0, scale: 1 }} exit={{ opacity: 0, rotate: menuOpen ? 45 : -45, scale: .82 }} transition={{ duration: .18 }}>{menuOpen ? <X size={19}/> : <Menu size={19}/>}</motion.span></AnimatePresence></button></div>
       <nav ref={navRef} id="primary-nav" className={menuOpen ? "nav open" : "nav"}>
         <a className="wordmark" href="#top" onClick={closeMenu}>Soumyadeep Maity<span>®</span></a>
         <div className="navlinks">
@@ -342,7 +356,7 @@ export default function Home() {
         <div className="section-label"><span>07 / A LITTLE EXPERIMENT</span><span>COMMAND LINE INTERFACE</span></div>
         <div className="terminal-card">
           <div className="terminal-top"><div><i/><i/><i/></div><span><TerminalIcon size={13}/> SOUMYADEEP@PORTFOLIO:~</span><button onClick={() => setTerminalOpen(!terminalOpen)} aria-expanded={terminalOpen}>{terminalOpen ? "MINIMISE" : "OPEN TERMINAL"}</button></div>
-          {terminalOpen && <div className="terminal-body"><div className="terminal-output" aria-live="polite">{terminalHistory.map((line, index) => <p key={`${index}-${line}`} className={line.startsWith("visitor@") ? "terminal-command" : ""}>{line}</p>)}</div><form className="terminal-form" onSubmit={(event) => { event.preventDefault(); runTerminalCommand(terminalInput); }}><label htmlFor="terminal-command">visitor@portfolio:~$</label><input id="terminal-command" value={terminalInput} onChange={(event) => setTerminalInput(event.target.value)} autoComplete="off" spellCheck={false} placeholder="type help and press enter"/><button type="submit" aria-label="Run terminal command"><ArrowUpRight size={16}/></button></form></div>}
+          {terminalOpen && <div className="terminal-body"><div className="terminal-output" aria-live="polite">{terminalHistory.map((line, index) => <p key={`${index}-${line}`} className={line.startsWith("visitor@") ? "terminal-command" : ""}>{line}</p>)}</div><form className="terminal-form" aria-busy={terminalClearing} onSubmit={(event) => { event.preventDefault(); submitTerminalCommand(terminalInput); }}><label htmlFor="terminal-command">visitor@portfolio:~$</label><input id="terminal-command" className={terminalClearing ? "terminal-input-dissolve" : undefined} value={terminalInput} onChange={(event) => setTerminalInput(event.target.value)} readOnly={terminalClearing} autoComplete="off" spellCheck={false} placeholder="type help and press enter"/><button type="submit" aria-label="Run terminal command" disabled={terminalClearing}><ArrowUpRight size={16}/></button></form></div>}
           {!terminalOpen && <button className="terminal-launch" onClick={() => setTerminalOpen(true)}>Open the interactive terminal <ArrowUpRight size={16}/></button>}
         </div>
       </section>
@@ -361,16 +375,19 @@ export default function Home() {
       </section>
 
       <section className="archive-section" id="archive">
-        <div className="archive-head"><div><span className="eyebrow">09 / THE ARCHIVE</span><h2>Earlier <em>experiments.</em></h2></div><button className="archive-toggle" onClick={() => setArchiveOpen(!archiveOpen)}>{archiveOpen ? "CLOSE ARCHIVE" : "EXPLORE ARCHIVE"} <ArrowDownRight size={15}/></button></div>
-        {archiveOpen && <motion.div className="archive-grid" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .35 }}>
-          {archive.map(item => <a className="archive-card" href={item.href} target="_blank" rel="noreferrer" key={item.name}><div className="archive-image"><Image src={item.image} alt={item.name} fill sizes="(max-width: 700px) 100vw, 25vw"/></div><div className="archive-card-meta"><span>{item.category}</span><ArrowUpRight size={14}/></div><h3>{item.name}</h3><p>{item.description}</p></a>)}
+        <div className="archive-head"><div><span className="eyebrow">09 / THE ARCHIVE</span><h2>Earlier <em>experiments.</em></h2></div><button className="archive-toggle" onClick={() => setArchiveOpen(!archiveOpen)} aria-expanded={archiveOpen}><AnimatePresence mode="wait" initial={false}><motion.span className="archive-toggle-label" aria-live="polite" key={archiveOpen ? "close" : "open"} initial={{ opacity: 0, y: 5, filter: "blur(3px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -5, filter: "blur(3px)" }} transition={{ duration: .16 }}>{archiveOpen ? "CLOSE ARCHIVE" : "EXPLORE ARCHIVE"}</motion.span></AnimatePresence><ArrowDownRight size={15}/></button></div>
+        <AnimatePresence initial={false}>
+          {archiveOpen && <motion.div id="archive-grid" className="archive-grid" initial={{ opacity: 0, y: 15, scale: .985, clipPath: "inset(0 0 100% 0 round 14px)" }} animate={{ opacity: 1, y: 0, scale: 1, clipPath: "inset(0 0 0% 0 round 0px)" }} exit={{ opacity: 0, y: -8, scale: .99, clipPath: "inset(0 0 100% 0 round 14px)" }} transition={{ duration: .48, ease: [0.2, 0.75, 0.25, 1] }}>
+          {archive.map((item, index) => <motion.a className="archive-card" href={item.href} target="_blank" rel="noreferrer" key={item.name} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: .32, delay: index * .055 }}><div className="archive-image"><Image src={item.image} alt={item.name} fill sizes="(max-width: 700px) 100vw, 25vw"/></div><div className="archive-card-meta"><span>{item.category}</span><ArrowUpRight size={14}/></div><h3>{item.name}</h3><p>{item.description}</p></motion.a>)}
         </motion.div>}
+        </AnimatePresence>
       </section>
 
       <footer id="contact">
         <div className="footer-top"><span className="eyebrow">10 / HAVE SOMETHING IN MIND?</span><span className="footer-location"><MapPin size={13}/> KOLKATA, INDIA</span></div>
         <h2>Let’s make<br/><em>it happen.</em></h2>
         <div className="contact-actions"><a className="email-link" href="mailto:soumadeepmaity2@gmail.com">soumadeepmaity2@gmail.com <ArrowUpRight size={18}/></a><button className="copy-email" onClick={copyEmail}>{emailCopied ? "EMAIL COPIED ✓" : "COPY EMAIL +"}</button></div>
+        <CopyFeedback active={emailCopied} />
         <div className="footer-bottom"><a className="wordmark" href="#top">Soumyadeep Maity<span>®</span></a><div className="socials"><a href="https://github.com/ALmoSTGoD249" target="_blank" rel="noreferrer"><Github size={16}/> GITHUB</a><a href="https://www.linkedin.com/in/soumyadeep-maity-3913101b4/" target="_blank" rel="noreferrer"><Linkedin size={16}/> LINKEDIN</a><a href="mailto:soumadeepmaity2@gmail.com"><Mail size={16}/> EMAIL</a></div><span>© 2026 SOUMYADEEP MAITY</span></div>
       </footer>
     </main>
