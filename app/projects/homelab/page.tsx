@@ -33,6 +33,11 @@ export default function HomeLabCaseStudy() {
             <p>A self-managed Ubuntu server running containerised applications, private networking, persistent storage and an observability stack.</p>
           </div>
         </div>
+        <dl className="case-facts" aria-label="Project details">
+          <div><dt>PLATFORM</dt><dd>Ubuntu Server 24.04 LTS</dd></div>
+          <div><dt>RUNTIME</dt><dd>Docker Compose</dd></div>
+          <div><dt>FOCUS</dt><dd>Networking · storage · observability</dd></div>
+        </dl>
         <div className="homelab-hero-panel">
           <div className="homelab-hero-grid" aria-hidden="true">
             <span>THE ALMIGHTY SERVER / 01</span><span>UBUNTU · DOCKER · NETWORK</span>

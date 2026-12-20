@@ -3,10 +3,10 @@ import "./globals.css";
 import ThemeToggle from "./components/theme-toggle";
 
 export const metadata: Metadata = {
-  title: "Soumyadeep Maity — Engineer & Builder",
-  description: "Portfolio of Soumyadeep Maity — software, cloud infrastructure, and products built with intent.",
+  title: "Soumyadeep Maity — Cloud & Platform Engineer",
+  description: "Soumyadeep Maity is an Associate System Engineer focused on Azure DevOps, cloud platforms, software and self-hosted systems.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}<ThemeToggle /></body></html>;
+  return <html lang="en" data-theme="dark"><body>{children}<ThemeToggle /></body></html>;
 }

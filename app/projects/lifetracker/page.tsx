@@ -34,6 +34,11 @@ export default function LifeTrackerCaseStudy() {
             <p>A personal and shared-life tracker that brings expenses, bills, budgets and household coordination into one place.</p>
           </div>
         </div>
+        <dl className="case-facts" aria-label="Project details">
+          <div><dt>PROJECT TYPE</dt><dd>Personal project</dd></div>
+          <div><dt>DEPLOYMENT</dt><dd>Self-hosted · Docker Compose</dd></div>
+          <div><dt>STACK</dt><dd>JavaScript · FastAPI · PostgreSQL</dd></div>
+        </dl>
       </header>
 
       <section className="lifeops-screen-gallery lifetracker-screen-gallery" aria-labelledby="lifetracker-gallery-title">

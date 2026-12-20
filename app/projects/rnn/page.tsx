@@ -34,6 +34,11 @@ export default function RnnCaseStudy() {
             <p>A motorsport media concept and sim-racing home for race coverage, team identity, drivers and the stories happening on track.</p>
           </div>
         </div>
+        <dl className="case-facts" aria-label="Project details">
+          <div><dt>STATUS</dt><dd>In development</dd></div>
+          <div><dt>FOCUS</dt><dd>Motorsport media</dd></div>
+          <div><dt>COMMUNITY</dt><dd>Sim racing</dd></div>
+        </dl>
         <div className="rnn-hero-visual">
           <ImageLightbox src="/images/rnn-car.png" alt="RNN black and silver open-wheel race car" width={1022} height={575} variant="desktop" priority />
           <span className="rnn-hero-mark">RNN<span> / RACING NEWS NETWORK</span></span>

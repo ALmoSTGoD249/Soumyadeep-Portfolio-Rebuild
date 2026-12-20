@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { motion, type Variants } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, ArrowRight, Radio, Cpu, Layers3, MapPin, Terminal as TerminalIcon, X as CloseIcon } from "lucide-react";
 import SystemStatus from "./components/system-status";
@@ -40,46 +40,27 @@ const archive = [
 const reveal: Variants = { hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0, transition: { duration: .7, ease: "easeOut" } } };
 
 export default function Home() {
-  const [featuredOffset, setFeaturedOffset] = useState(0);
-
-  useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
-    const rotation = window.setInterval(() => {
-      setFeaturedOffset((current) => (current + 1) % featured.length);
-    }, 8500);
-    return () => window.clearInterval(rotation);
-  }, []);
-
-  const visibleFeatured = [
-    ...featured.slice(featuredOffset),
-    ...featured.slice(0, featuredOffset),
-  ];
+  const visibleFeatured = featured;
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [archiveOpen, setArchiveOpen] = useState(false);
   const [emailCopied, setEmailCopied] = useState(false);
-  const [roleIndex, setRoleIndex] = useState(0);
   const [activeTech, setActiveTech] = useState("Azure");
   const [terminalInput, setTerminalInput] = useState("");
   const [terminalHistory, setTerminalHistory] = useState<string[]>(["SoumyadeepOS [Version 1.0]", "Type 'help' to explore this portfolio."]);
   const [terminalOpen, setTerminalOpen] = useState(false);
-  const heroRef = useRef<HTMLElement>(null);
-  const rotatingRoles = ["AZURE DEVOPS & CLOUD PLATFORM", "AGENTIC AI SOLUTION DEVELOPMENT", "SOFTWARE & SYSTEMS ENGINEERING"];
-  const cursorDot = useRef<HTMLDivElement>(null);
-  const cursorRing = useRef<HTMLDivElement>(null);
   const closeMenu = () => setMenuOpen(false);
   const technologies = [
-    { name: "Azure", group: "CLOUD PLATFORM", detail: "Cloud platform operations, Azure fundamentals and infrastructure services. Current professional focus." },
-    { name: "DevOps", group: "DELIVERY & AUTOMATION", detail: "CI/CD concepts, deployment workflows, operational automation and repeatable delivery practices." },
-    { name: "Docker", group: "CONTAINERS", detail: "Containerising personal applications and operating multi-service environments with Docker Compose." },
-    { name: "Linux", group: "SYSTEMS", detail: "Ubuntu Server administration, service management, networking and self-hosted workloads." },
-    { name: "Python", group: "DEVELOPMENT", detail: "Scripting, application development and machine-learning experimentation." },
-    { name: "Agentic AI", group: "AI SOLUTIONS", detail: "Exploring agentic workflows and AI-assisted solution development." },
-    { name: "React", group: "FRONTEND", detail: "Building interactive interfaces and product experiences with React and TypeScript." },
-    { name: "PostgreSQL", group: "DATA", detail: "Relational data modelling and persistence for personal application projects." },
-    { name: "FastAPI", group: "BACKEND ENGINEERING", detail: "Building Python APIs with structured routing, request validation and service-layer organisation." },
-    { name: "Git", group: "VERSION CONTROL", detail: "Tracking application changes, maintaining project history and collaborating through Git-based workflows." }
+    { name: "Azure", group: "CLOUD PLATFORM", detail: "Cloud platform operations, Azure fundamentals and infrastructure services. Current professional focus.", related: [] },
+    { name: "DevOps", group: "DELIVERY & AUTOMATION", detail: "CI/CD concepts, deployment workflows, operational automation and repeatable delivery practices.", related: [] },
+    { name: "Docker", group: "CONTAINERS", detail: "Containerising personal applications and operating multi-service environments with Docker Compose.", related: [{ name: "LifeOps", href: "/projects/lifeops" }, { name: "LifeTracker", href: "/projects/lifetracker" }, { name: "Home Lab", href: "/projects/homelab" }] },
+    { name: "Linux", group: "SYSTEMS", detail: "Ubuntu Server administration, service management, networking and self-hosted workloads.", related: [{ name: "Home Lab", href: "/projects/homelab" }] },
+    { name: "Python", group: "DEVELOPMENT", detail: "Scripting, application development and machine-learning experimentation.", related: [{ name: "LifeOps", href: "/projects/lifeops" }] },
+    { name: "Agentic AI", group: "AI SOLUTIONS", detail: "Exploring agentic workflows and AI-assisted solution development.", related: [] },
+    { name: "React", group: "FRONTEND", detail: "Building interactive interfaces and product experiences with React and TypeScript.", related: [{ name: "LifeOps", href: "/projects/lifeops" }] },
+    { name: "PostgreSQL", group: "DATA", detail: "Relational data modelling and persistence for personal application projects.", related: [{ name: "LifeOps", href: "/projects/lifeops" }, { name: "LifeTracker", href: "/projects/lifetracker" }] },
+    { name: "FastAPI", group: "BACKEND ENGINEERING", detail: "Building Python APIs with structured routing, request validation and service-layer organisation.", related: [{ name: "LifeOps", href: "/projects/lifeops" }, { name: "LifeTracker", href: "/projects/lifetracker" }] },
+    { name: "Git", group: "VERSION CONTROL", detail: "Tracking application changes, maintaining project history and collaborating through Git-based workflows.", related: [] }
   ];
   const runTerminalCommand = (raw: string) => {
     const command = raw.trim().toLowerCase();
@@ -101,9 +82,6 @@ export default function Home() {
 
 
   useEffect(() => {
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let frame = 0;
     const scroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const progress = max > 0 ? window.scrollY / max : 0;
@@ -111,61 +89,10 @@ export default function Home() {
     };
     window.addEventListener("scroll", scroll, { passive: true });
     scroll();
-    if (!finePointer || reducedMotion) return () => window.removeEventListener("scroll", scroll);
-
-    
-    let x = window.innerWidth / 2;
-    let y = window.innerHeight / 2;
-    let ringX = x;
-    let ringY = y;
-    const move = (event: PointerEvent) => {
-      x = event.clientX;
-      y = event.clientY;
-      if (cursorDot.current) cursorDot.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
-    };
-    const animate = () => {
-      ringX += (x - ringX) * 0.16;
-      ringY += (y - ringY) * 0.16;
-      if (cursorRing.current) cursorRing.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-      frame = window.requestAnimationFrame(animate);
-    };
-    const hover = (event: PointerEvent) => {
-      const target = event.target as HTMLElement | null;
-      const interactive = target?.closest("a, button, [role='button']");
-      cursorRing.current?.classList.toggle("cursor-hover", Boolean(interactive));
-    };
-    window.addEventListener("pointermove", move);
-    window.addEventListener("pointerover", hover);
-    frame = window.requestAnimationFrame(animate);
-    return () => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerover", hover);
-      window.removeEventListener("scroll", scroll);
-      window.cancelAnimationFrame(frame);
-    };
+    return () => window.removeEventListener("scroll", scroll);
   }, []);
 
   useEffect(() => {
-    const hero = heroRef.current;
-    if (!hero || window.matchMedia("(prefers-reduced-motion: reduce)").matches || !window.matchMedia("(pointer: fine)").matches) return;
-    const move = (event: PointerEvent) => {
-      const rect = hero.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - .5;
-      const y = (event.clientY - rect.top) / rect.height - .5;
-      hero.style.setProperty("--hero-x", `${x * 18}px`);
-      hero.style.setProperty("--hero-y", `${y * 14}px`);
-    };
-    const reset = () => { hero.style.setProperty("--hero-x", "0px"); hero.style.setProperty("--hero-y", "0px"); };
-    hero.addEventListener("pointermove", move);
-    hero.addEventListener("pointerleave", reset);
-    return () => { hero.removeEventListener("pointermove", move); hero.removeEventListener("pointerleave", reset); };
-  }, []);
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reducedMotion) return;
-    const interval = window.setInterval(() => setRoleIndex((current) => (current + 1) % rotatingRoles.length), 2800);
-
     const revealTargets = document.querySelectorAll<HTMLElement>(
       ".manifesto-text, .section-heading, .project-info, .dark-inner > p, .about-grid, .experience-grid, .capability, .archive-head, .footer-top, footer h2"
     );
@@ -183,35 +110,8 @@ export default function Home() {
       observer.observe(element);
     });
 
-    const magneticTargets = document.querySelectorAll<HTMLElement>(
-      ".nav-cta, .round-link, .project-action, .archive-toggle, .copy-email, .menu-toggle"
-    );
-    const moveMagnet = (event: PointerEvent) => {
-      const element = event.currentTarget as HTMLElement;
-      const rect = element.getBoundingClientRect();
-      const dx = event.clientX - (rect.left + rect.width / 2);
-      const dy = event.clientY - (rect.top + rect.height / 2);
-      element.style.setProperty("--magnet-x", `${dx * 0.12}px`);
-      element.style.setProperty("--magnet-y", `${dy * 0.12}px`);
-    };
-    const resetMagnet = (event: PointerEvent) => {
-      const element = event.currentTarget as HTMLElement;
-      element.style.setProperty("--magnet-x", "0px");
-      element.style.setProperty("--magnet-y", "0px");
-    };
-    magneticTargets.forEach((element) => {
-      element.classList.add("magnetic");
-      element.addEventListener("pointermove", moveMagnet);
-      element.addEventListener("pointerleave", resetMagnet);
-    });
-
     return () => {
-      window.clearInterval(interval);
       observer.disconnect();
-      magneticTargets.forEach((element) => {
-        element.removeEventListener("pointermove", moveMagnet);
-        element.removeEventListener("pointerleave", resetMagnet);
-      });
     };
   }, []);
 
@@ -226,38 +126,38 @@ export default function Home() {
   };
 
   return (
-    <main>
+    <main id="main-content">
       <div className="scroll-progress" aria-hidden="true" />
-      <div className="cursor-dot" ref={cursorDot} aria-hidden="true" />
-      <div className="cursor-ring" ref={cursorRing} aria-hidden="true" />
-      <div className="topline"><span>SM<span className="topline-dot">.</span></span><span>KOLKATA, INDIA <i /> AVAILABLE FOR THE RIGHT OPPORTUNITY</span><button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <X size={19}/> : <Menu size={19}/>}</button></div>
-      <nav className={menuOpen ? "nav open" : "nav"}>
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <div className="topline"><span>SM<span className="topline-dot">.</span></span><span>KOLKATA, INDIA <i /> OPEN TO CLOUD / PLATFORM OPPORTUNITIES</span><a className="topline-contact" href="mailto:soumadeepmaity2@gmail.com">CONTACT <ArrowUpRight size={12}/></a><button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen} aria-controls="primary-nav">{menuOpen ? <X size={19}/> : <Menu size={19}/>}</button></div>
+      <nav id="primary-nav" className={menuOpen ? "nav open" : "nav"}>
         <a className="wordmark" href="#top" onClick={closeMenu}>Soumyadeep Maity<span>®</span></a>
         <div className="navlinks">
           <a href="#work" onClick={closeMenu}>WORK <span>01</span></a>
-          <a href="#about" onClick={closeMenu}>ABOUT <span>02</span></a>
-          <a href="#archive" onClick={closeMenu}>ARCHIVE <span>03</span></a>
+          <a href="#experience" onClick={closeMenu}>EXPERIENCE <span>02</span></a>
+          <a href="#about" onClick={closeMenu}>ABOUT <span>03</span></a>
           <a href="#contact" onClick={closeMenu}>CONTACT <span>04</span></a>
         </div>
         <a className="nav-cta" href="mailto:soumadeepmaity2@gmail.com">LET’S TALK <ArrowUpRight size={14}/></a>
       </nav>
 
-      <section className="hero" id="top" ref={heroRef}>
+      <section className="hero" id="top">
         <div className="hero-orbit hero-orbit-one" aria-hidden="true"/><div className="hero-orbit hero-orbit-two" aria-hidden="true"/>
         <div className="hero-kicker"><span className="eyebrow-line"/> SOFTWARE · CLOUD · SYSTEMS · CURIOSITY</div>
         <div className="hero-title-wrap">
           <motion.h1 initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, ease: "easeOut" }}>
-            Building things<br/><em>that work.</em>
+             Cloud systems<br/>built to <em>work.</em>
           </motion.h1>
           <motion.div className="hero-index" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .6 }}>
-            <span className="role-rotator" key={roleIndex}>{rotatingRoles[roleIndex]}</span><span>ENGINEER BY TRADE.</span><span>BUILDER BY NATURE.</span>
+            <span className="role-rotator">AZURE DEVOPS &amp; CLOUD PLATFORM</span><span>SOFTWARE · SYSTEMS · AUTOMATION</span><span>ENGINEER BY TRADE. BUILDER BY NATURE.</span>
           </motion.div>
         </div>
         <div className="hero-bottom">
-          <p>I’m Soumyadeep — a software and infrastructure engineer interested in the systems behind useful products, from the interface down to the server.</p>
+          <div className="hero-intro"><p>I’m Soumyadeep, an Associate System Engineer at TCS focused on Azure DevOps, cloud platforms and building useful software end to end.</p><div className="hero-actions"><a className="hero-primary" href="#work">EXPLORE SELECTED WORK <ArrowDownRight size={16}/></a><a className="hero-secondary" href="/Soumyadeep-Maity-CV.pdf" target="_blank" rel="noreferrer">VIEW CV <ArrowUpRight size={15}/></a></div></div>
           <a className="round-link" href="#work" aria-label="Explore selected work"><ArrowDownRight size={22}/></a>
           <span className="hero-scroll">SCROLL TO EXPLORE <span>↓</span></span>
         </div>
+        <div className="hero-proof"><span><strong>TCS</strong> ASSOCIATE SYSTEM ENGINEER</span><span><strong>AZURE</strong> DEVOPS &amp; CLOUD PLATFORM</span><span><strong>HOMELAB</strong> SELF-HOSTED SERVICES</span></div>
         <div className="hero-number">01 <span>—</span> 04</div>
       </section>
 
@@ -291,7 +191,7 @@ export default function Home() {
               </div>
               {i === 0 && (
                 <div className="project-duration" aria-hidden="true">
-                  <span key={featuredOffset} />
+                  <span key={project.id} />
                 </div>
               )}
               <div className="project-info">
@@ -321,7 +221,7 @@ export default function Home() {
       </section>
 
       <section className="about-section" id="about">
-        <div className="section-label"><span>03 / A BIT ABOUT ME</span><span>THE PERSON BEHIND THE BUILDS</span></div>
+          <div className="section-label"><span>04 / A BIT ABOUT ME</span><span>THE PERSON BEHIND THE BUILDS</span></div>
         <div className="about-grid">
           <div className="portrait-wrap"><Image src="/images/profile.jpg" alt="Portrait of Soumyadeep Maity" fill sizes="(max-width: 800px) 100vw, 38vw"/><span className="portrait-caption">KOLKATA, INDIA · 2026</span></div>
           <div className="about-copy">
@@ -335,7 +235,7 @@ export default function Home() {
       </section>
 
       <section className="experience-section" id="experience">
-        <div className="section-label"><span>04 / PROFESSIONAL EXPERIENCE</span><span>CAREER & CREDENTIALS</span></div>
+        <div className="section-label"><span>05 / PROFESSIONAL EXPERIENCE</span><span>CAREER & CREDENTIALS</span></div>
         <div className="experience-grid">
           <div className="experience-main">
             <span className="eyebrow">CURRENT ROLE · KOLKATA, INDIA</span>
@@ -363,7 +263,7 @@ export default function Home() {
       </section>
 
       <section className="explorer-section" id="explore">
-        <div className="section-label"><span>05 / INTERACTIVE TOOLKIT</span><span>SELECT A TECHNOLOGY</span></div>
+        <div className="section-label"><span>06 / INTERACTIVE TOOLKIT</span><span>SELECT A TECHNOLOGY</span></div>
         <div className="explorer-grid">
           <div className="tech-constellation" aria-label="Interactive technology constellation">
             <div className="constellation-lines" aria-hidden="true"/>
@@ -397,13 +297,14 @@ export default function Home() {
             <span className="eyebrow">{technologies.find((tech) => tech.name === activeTech)?.group}</span>
             <h2>{activeTech}<em>.</em></h2>
             <p>{technologies.find((tech) => tech.name === activeTech)?.detail}</p>
+            {(technologies.find((tech) => tech.name === activeTech)?.related?.length ?? 0) > 0 && <div className="tech-related"><span>IN PROJECTS</span>{technologies.find((tech) => tech.name === activeTech)?.related?.map((project) => <a href={project.href} key={project.name}>{project.name} <ArrowUpRight size={12}/></a>)}</div>}
             <span className="detail-prompt">SELECT ANOTHER NODE TO EXPLORE ↗</span>
           </div>
         </div>
       </section>
 
       <section className="terminal-section">
-        <div className="section-label"><span>06 / A LITTLE EXPERIMENT</span><span>COMMAND LINE INTERFACE</span></div>
+        <div className="section-label"><span>07 / A LITTLE EXPERIMENT</span><span>COMMAND LINE INTERFACE</span></div>
         <div className="terminal-card">
           <div className="terminal-top"><div><i/><i/><i/></div><span><TerminalIcon size={13}/> SOUMYADEEP@PORTFOLIO:~</span><button onClick={() => setTerminalOpen(!terminalOpen)} aria-expanded={terminalOpen}>{terminalOpen ? "MINIMISE" : "OPEN TERMINAL"}</button></div>
           {terminalOpen && <div className="terminal-body"><div className="terminal-output" aria-live="polite">{terminalHistory.map((line, index) => <p key={`${index}-${line}`} className={line.startsWith("visitor@") ? "terminal-command" : ""}>{line}</p>)}</div><form className="terminal-form" onSubmit={(event) => { event.preventDefault(); runTerminalCommand(terminalInput); }}><label htmlFor="terminal-command">visitor@portfolio:~$</label><input id="terminal-command" value={terminalInput} onChange={(event) => setTerminalInput(event.target.value)} autoComplete="off" spellCheck={false} placeholder="type help and press enter"/><button type="submit" aria-label="Run terminal command"><ArrowUpRight size={16}/></button></form></div>}
@@ -412,7 +313,7 @@ export default function Home() {
       </section>
 
       <section className="capabilities">
-        <div className="section-label"><span>05 / THE TOOLKIT</span><span>AREAS I WORK IN</span></div>
+        <div className="section-label"><span>08 / THE TOOLKIT</span><span>AREAS I WORK IN</span></div>
         <div className="capability-grid">
           <div className="capability"><Cpu/><span>01</span><h3>Software<br/>Engineering</h3><p>Building web applications, APIs and practical tools with an eye for usability and maintainability.</p><small>PYTHON · JAVASCRIPT · REACT · SQL</small></div>
           <div className="capability"><Layers3/><span>02</span><h3>Cloud &<br/>Infrastructure</h3><p>Working with cloud platforms, operating systems, containers, networking and service reliability.</p><small>AZURE · LINUX · WINDOWS · DOCKER</small></div>
@@ -425,14 +326,14 @@ export default function Home() {
       </section>
 
       <section className="archive-section" id="archive">
-        <div className="archive-head"><div><span className="eyebrow">05 / THE ARCHIVE</span><h2>Earlier <em>experiments.</em></h2></div><button className="archive-toggle" onClick={() => setArchiveOpen(!archiveOpen)}>{archiveOpen ? "CLOSE ARCHIVE" : "EXPLORE ARCHIVE"} <ArrowDownRight size={15}/></button></div>
+        <div className="archive-head"><div><span className="eyebrow">09 / THE ARCHIVE</span><h2>Earlier <em>experiments.</em></h2></div><button className="archive-toggle" onClick={() => setArchiveOpen(!archiveOpen)}>{archiveOpen ? "CLOSE ARCHIVE" : "EXPLORE ARCHIVE"} <ArrowDownRight size={15}/></button></div>
         {archiveOpen && <motion.div className="archive-grid" initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .35 }}>
           {archive.map(item => <a className="archive-card" href={item.href} target="_blank" rel="noreferrer" key={item.name}><div className="archive-image"><Image src={item.image} alt={item.name} fill sizes="(max-width: 700px) 100vw, 25vw"/></div><div className="archive-card-meta"><span>{item.category}</span><ArrowUpRight size={14}/></div><h3>{item.name}</h3><p>{item.description}</p></a>)}
         </motion.div>}
       </section>
 
       <footer id="contact">
-        <div className="footer-top"><span className="eyebrow">06 / HAVE SOMETHING IN MIND?</span><span className="footer-location"><MapPin size={13}/> KOLKATA, INDIA</span></div>
+        <div className="footer-top"><span className="eyebrow">10 / HAVE SOMETHING IN MIND?</span><span className="footer-location"><MapPin size={13}/> KOLKATA, INDIA</span></div>
         <h2>Let’s make<br/><em>it happen.</em></h2>
         <div className="contact-actions"><a className="email-link" href="mailto:soumadeepmaity2@gmail.com">soumadeepmaity2@gmail.com <ArrowUpRight size={18}/></a><button className="copy-email" onClick={copyEmail}>{emailCopied ? "EMAIL COPIED ✓" : "COPY EMAIL +"}</button></div>
         <div className="footer-bottom"><a className="wordmark" href="#top">Soumyadeep Maity<span>®</span></a><div className="socials"><a href="https://github.com/ALmoSTGoD249" target="_blank" rel="noreferrer"><Github size={16}/> GITHUB</a><a href="https://www.linkedin.com/in/soumyadeep-maity-3913101b4/" target="_blank" rel="noreferrer"><Linkedin size={16}/> LINKEDIN</a><a href="mailto:soumadeepmaity2@gmail.com"><Mail size={16}/> EMAIL</a></div><span>© 2026 SOUMYADEEP MAITY</span></div>

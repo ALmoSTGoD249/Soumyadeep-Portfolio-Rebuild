@@ -11,34 +11,10 @@ export default function ThemeToggle() {
 
   useEffect(() => {
     const stored = window.localStorage.getItem("portfolio-theme");
-    const mobileSystemMode = window.matchMedia("(max-width: 600px) and (pointer: coarse)");
-    const systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-
-    const apply = (next: Theme) => {
-      document.documentElement.dataset.theme = next;
-      setTheme(next);
-    };
-
-    if (mobileSystemMode.matches) {
-      window.localStorage.removeItem("portfolio-theme");
-      apply(systemDark.matches ? "dark" : "light");
-    } else {
-      apply(stored === "dark" || stored === "light" ? stored : "dark");
-    }
+    const initial: Theme = stored === "light" ? "light" : "dark";
+    document.documentElement.dataset.theme = initial;
+    setTheme(initial);
     setReady(true);
-
-    const syncMobileSystem = () => {
-      if (mobileSystemMode.matches) {
-        window.localStorage.removeItem("portfolio-theme");
-        apply(systemDark.matches ? "dark" : "light");
-      }
-    };
-    mobileSystemMode.addEventListener?.("change", syncMobileSystem);
-    systemDark.addEventListener?.("change", syncMobileSystem);
-    return () => {
-      mobileSystemMode.removeEventListener?.("change", syncMobileSystem);
-      systemDark.removeEventListener?.("change", syncMobileSystem);
-    };
   }, []);
 
   const toggle = () => {

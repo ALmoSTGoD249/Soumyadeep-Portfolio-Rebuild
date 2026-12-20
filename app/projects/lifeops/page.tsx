@@ -66,6 +66,11 @@ export default function LifeOpsCaseStudy() {
             <p>A shared household operations platform that adapts service-management workflows for everyday life.</p>
           </div>
         </div>
+        <dl className="case-facts" aria-label="Project details">
+          <div><dt>PROJECT TYPE</dt><dd>Personal project</dd></div>
+          <div><dt>DEPLOYMENT</dt><dd>Self-hosted · Docker Compose</dd></div>
+          <div><dt>STACK</dt><dd>React · FastAPI · PostgreSQL</dd></div>
+        </dl>
       </header>
 
       <section className="lifeops-screen-gallery" aria-labelledby="lifeops-gallery-title">
