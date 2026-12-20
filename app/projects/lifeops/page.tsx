@@ -83,18 +83,18 @@ export default function LifeOpsCaseStudy() {
         </div>
 
         <figure className="lifeops-gallery-home">
-          <ImageLightbox src="/images/lifeopshome.png" alt="LifeOps current desktop home dashboard" width={2557} height={1262} variant="desktop" priority />
+          <ImageLightbox src="/images/lifeopshome.png" alt="LifeOps live operations dashboard" width={927} height={1246} variant="desktop" priority />
           <figcaption><span>01 / HOME</span><strong>Household operations at a glance</strong></figcaption>
         </figure>
 
         <div className="lifeops-gallery-work">
           <figure>
-            <ImageLightbox src="/images/lifeopstasks.png" alt="LifeOps current task management interface" width={2555} height={1265} variant="desktop" />
+            <ImageLightbox src="/images/lifeopstasks.png" alt="LifeOps live task management interface" width={927} height={1246} variant="desktop" />
             <figcaption><span>02 / TASKS</span><strong>Shared work, clearly organised</strong></figcaption>
           </figure>
           <figure>
-            <ImageLightbox src="/images/lifeopssettings.png" alt="LifeOps current settings interface" width={2556} height={1265} variant="desktop" />
-            <figcaption><span>03 / SETTINGS</span><strong>Household preferences and controls</strong></figcaption>
+            <ImageLightbox src="/images/lifeopssettings.png" alt="LifeOps live service catalogue" width={927} height={1246} variant="desktop" />
+            <figcaption><span>03 / SERVICE CATALOG</span><strong>Everyday help, ready to request</strong></figcaption>
           </figure>
         </div>
 

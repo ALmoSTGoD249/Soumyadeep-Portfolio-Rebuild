@@ -335,7 +335,7 @@ export default function Home() {
                     aria-pressed={activeTech === tech.name}
                   >
                     {activeTech === tech.name && <motion.span className="tech-selection-pill" layoutId="tech-selection-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} aria-hidden="true" />}
-                    {tech.name}
+                    <span className="tech-node-label">{tech.name}</span>
                   </button>
                 </div>
               );
