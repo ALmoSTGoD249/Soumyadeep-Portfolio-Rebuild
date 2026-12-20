@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
 import { motion, type Variants } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, ArrowRight, Radio, Cpu, Layers3, MapPin, Terminal as TerminalIcon, X as CloseIcon } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Radio, Cpu, Layers3, MapPin, Terminal as TerminalIcon } from "lucide-react";
 import SystemStatus from "./components/system-status";
 
 const featured = [
@@ -94,7 +94,7 @@ export default function Home() {
 
   useEffect(() => {
     const revealTargets = document.querySelectorAll<HTMLElement>(
-      ".manifesto-text, .section-heading, .project-info, .dark-inner > p, .about-grid, .experience-grid, .capability, .archive-head, .footer-top, footer h2"
+      ".manifesto-text, .section-heading, .dark-inner > p, .about-grid, .experience-grid, .capability, .archive-head, .footer-top, footer h2"
     );
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -129,7 +129,7 @@ export default function Home() {
     <main id="main-content">
       <div className="scroll-progress" aria-hidden="true" />
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <div className="topline"><span>SM<span className="topline-dot">.</span></span><span>KOLKATA, INDIA <i /> OPEN TO CLOUD / PLATFORM OPPORTUNITIES</span><a className="topline-contact" href="mailto:soumadeepmaity2@gmail.com">CONTACT <ArrowUpRight size={12}/></a><button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen} aria-controls="primary-nav">{menuOpen ? <X size={19}/> : <Menu size={19}/>}</button></div>
+      <div className="topline"><span>SM<span className="topline-dot">.</span></span><span>KOLKATA, INDIA <i /> OPEN TO CLOUD / PLATFORM ROLES NOW</span><a className="topline-contact" href="mailto:soumadeepmaity2@gmail.com">CONTACT <ArrowUpRight size={12}/></a><button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu" aria-expanded={menuOpen} aria-controls="primary-nav">{menuOpen ? <X size={19}/> : <Menu size={19}/>}</button></div>
       <nav id="primary-nav" className={menuOpen ? "nav open" : "nav"}>
         <a className="wordmark" href="#top" onClick={closeMenu}>Soumyadeep Maity<span>®</span></a>
         <div className="navlinks">
@@ -145,7 +145,7 @@ export default function Home() {
         <div className="hero-orbit hero-orbit-one" aria-hidden="true"/><div className="hero-orbit hero-orbit-two" aria-hidden="true"/>
         <div className="hero-kicker"><span className="eyebrow-line"/> SOFTWARE · CLOUD · SYSTEMS · CURIOSITY</div>
         <div className="hero-title-wrap">
-          <motion.h1 initial={{ opacity: 0, y: 50 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, ease: "easeOut" }}>
+          <motion.h1 initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .72, ease: [0.2, 0.75, 0.25, 1] }}>
              Cloud systems<br/>built to <em>work.</em>
           </motion.h1>
           <motion.div className="hero-index" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .6 }}>
@@ -153,7 +153,7 @@ export default function Home() {
           </motion.div>
         </div>
         <div className="hero-bottom">
-          <div className="hero-intro"><p>I’m Soumyadeep, an Associate System Engineer at TCS focused on Azure DevOps, cloud platforms and building useful software end to end.</p><div className="hero-actions"><a className="hero-primary" href="#work">EXPLORE SELECTED WORK <ArrowDownRight size={16}/></a><a className="hero-secondary" href="/Soumyadeep-Maity-CV.pdf" target="_blank" rel="noreferrer">VIEW CV <ArrowUpRight size={15}/></a></div></div>
+          <div className="hero-intro"><p>I’m Soumyadeep, an Associate System Engineer at TCS focused on Azure DevOps, cloud platforms and building useful software end to end.</p><div className="hero-actions"><a className="hero-primary" href="#work">VIEW WORK <ArrowDownRight size={16}/></a><a className="hero-secondary" href="/Soumyadeep-Maity-CV.pdf" target="_blank" rel="noreferrer">DOWNLOAD CV <ArrowUpRight size={15}/></a></div></div>
           <a className="round-link" href="#work" aria-label="Explore selected work"><ArrowDownRight size={22}/></a>
           <span className="hero-scroll">SCROLL TO EXPLORE <span>↓</span></span>
         </div>
@@ -177,8 +177,7 @@ export default function Home() {
             <motion.article
               className={`project ${project.className}`}
               key={project.id}
-              layout
-              transition={{ layout: { duration: 1.15, ease: [0.22, 1, 0.36, 1] } }}
+              transition={{ duration: .62, ease: [0.2, 0.75, 0.25, 1] }}
               variants={reveal}
               initial="hidden"
               whileInView="visible"
@@ -206,7 +205,7 @@ export default function Home() {
       <section className="dark-interlude">
         <div className="dark-inner">
           <span className="eyebrow">A LITTLE ABOUT HOW I THINK</span>
-          <p>Good engineering is invisible when it works. <em>Great engineering</em> makes the complicated feel simple.</p>
+          <p className="quote-copy">Good engineering is invisible when it works. <em>Great engineering</em> makes the complicated feel simple.</p>
           <div className="dark-bottom"><span>RELIABILITY / CRAFT / CONTINUOUS LEARNING</span><span>03 — THE PRACTICE</span></div>
         </div>
       </section>
