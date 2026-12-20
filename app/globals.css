@@ -216,7 +216,6 @@ footer{background:var(--dark);color:#F7F5EF;padding:65px 11vw 25px}.footer-top{d
 .project-action:hover svg,.archive-card:hover .archive-card-meta svg,.homelab-promo>a:hover svg { transform:translate(2px,-2px) rotate(4deg); }
 .archive-toggle-label,.menu-icon { display:inline-flex; align-items:center; }
 .archive-toggle { min-height:40px; }
-.archive-toggle:active { transform:scale(.97); }
 .menu-toggle { min-width:44px; min-height:44px; display:none; align-items:center; justify-content:center; touch-action:manipulation; }
 .menu-icon { transform-origin:center; }
 .archive-card { transition:transform .28s cubic-bezier(.2,.75,.25,1); }
@@ -232,7 +231,7 @@ footer{background:var(--dark);color:#F7F5EF;padding:65px 11vw 25px}.footer-top{d
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: role-in .45s both, role-glint 6.8s 650ms ease-in-out infinite;
+  animation: role-in .45s both, role-glint 1.1s 520ms ease-in-out 1;
 }
 @keyframes role-glint {
   0%, 65%, 100% { background-position: 100% 50%; }
@@ -265,6 +264,62 @@ footer{background:var(--dark);color:#F7F5EF;padding:65px 11vw 25px}.footer-top{d
   .project:hover,.archive-card:hover { transform:none!important; }
   .project-action:hover svg,.archive-card:hover .archive-card-meta svg,.homelab-promo>a:hover svg { transform:none; }
   .project,.project-action svg,.archive-card,.archive-image,.archive-card-meta svg,.homelab-promo>a svg { transition:none; }
+}
+
+/* Keep home-page motion brief, input-aware, and focused on deliberate state changes. */
+:where(a,button,[role="button"],input[type="submit"],input[type="button"]){
+  transition-duration:160ms;
+  transition-timing-function:cubic-bezier(.22,1,.36,1);
+}
+:where(a,button,[role="button"],input[type="submit"],input[type="button"]):hover{scale:none}
+:where(a,button,[role="button"],input[type="submit"],input[type="button"]):active:not(:focus-visible){
+  scale:.97;
+}
+:where(a,button,[role="button"],input[type="submit"],input[type="button"]):focus-visible{
+  scale:none;
+}
+.project{transform-style:flat}
+.project:hover{transform:translateY(-2px)}
+.project-visual img{transition-duration:.42s}
+.project-visual:after{transition-duration:.62s}
+.capability{transition:background .2s ease-out}
+.capability:hover{transform:none}
+.capability>svg{transition:color .18s ease-out,transform .18s ease-out}
+.archive-card{transition:transform .2s ease-out}
+.archive-card:hover{transform:translateY(-2px)}
+.archive-image{transition:box-shadow .2s ease-out}
+.project-action svg,.archive-card-meta svg,.homelab-promo>a svg{transition-duration:.18s}
+.scroll-reveal{transition-duration:.42s;transition-timing-function:cubic-bezier(.16,1,.3,1)}
+.tech-node{transition-duration:.16s}
+.tech-selection-pill{will-change:transform}
+@media(hover:hover) and (pointer:fine){
+  .project:hover .project-visual img{transform:scale(1.012)}
+  .project:hover .project-visual:after{transform:translateX(120%)}
+  .capability:hover>svg{transform:rotate(-5deg) scale(1.06)}
+}
+@media(hover:none){
+  .navlinks a:hover:after{right:100%}
+  .project:hover .project-visual img,.project:hover .project-visual:after{transform:none}
+  .project:hover,.archive-card:hover{transform:none;box-shadow:none}
+  .capability:hover>svg{transform:none}
+  .project-action:hover,.archive-toggle:hover,.email-link:hover,.text-link:hover,
+  .terminal-launch:hover,.homelab-promo>a:hover,.socials a:hover,.navlinks a:hover{color:inherit}
+  .round-link:hover{background:transparent;border-color:#aaa69c;color:inherit;transform:none}
+  .archive-toggle:hover,.email-link:hover,.homelab-promo>a:hover{border-color:currentColor}
+  .terminal-top button:hover{border-color:#62695b;color:#dce3d4}
+  .hero-primary:hover{box-shadow:0 9px 24px color-mix(in srgb,var(--accent) 18%,transparent)}
+  .hero-primary:hover:after{transform:translateX(-120%)}
+  .tech-constellation .tech-node:hover{transform:none}
+  .tech-orbit-item .tech-node:hover{translate:none}
+}
+@media(max-width:800px){
+  .project-action,.text-link,.homelab-promo>a,.navlinks a{min-height:44px}
+  .project-action{display:inline-flex;align-items:center}
+  .terminal-top button{min-height:40px;padding-inline:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  :where(a,button,[role="button"],input[type="submit"],input[type="button"]):active:not(:focus-visible){scale:none}
+  .tech-selection-pill{will-change:auto}
 }
 
 /* Phase 5 — live infrastructure status */
@@ -679,9 +734,6 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible {
 .case-back, .case-footer-link, .round-link, .text-link, .project-action {
   transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease,
     border-color var(--motion-fast) ease, transform var(--motion-fast) var(--ease-editorial);
-}
-button:active, .round-link:active, .case-footer-link:active {
-  transform: scale(.98);
 }
 
 /* Tablets and compact laptops */
@@ -2812,7 +2864,7 @@ small { font-size: max(10px, .8em); }
   z-index: -1;
   transform: translateX(-120%);
   background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,.28) 50%, transparent 80%);
-  transition: transform 720ms cubic-bezier(.18,.72,.2,1);
+  transition: transform 360ms cubic-bezier(.18,.72,.2,1);
 }
 .hero-primary:hover:after { transform: translateX(120%); }
 .hero-secondary { border-color: color-mix(in srgb, var(--accent) 48%, var(--line)); }
@@ -2828,7 +2880,7 @@ small { font-size: max(10px, .8em); }
   opacity: 0;
   transform: translateX(-18%);
   background: linear-gradient(115deg, transparent 25%, color-mix(in srgb, var(--accent) 12%, transparent) 50%, transparent 75%);
-  transition: opacity 360ms ease, transform 900ms cubic-bezier(.18,.72,.2,1);
+  transition: opacity 220ms ease, transform 420ms cubic-bezier(.18,.72,.2,1);
 }
 .project:hover .project-visual:after { opacity: 1; transform: translateX(18%); }
 .tech-constellation .tech-node.active {
@@ -2866,7 +2918,7 @@ small { font-size: max(10px, .8em); }
 .scroll-reveal {
   filter: none !important;
   transition-property: opacity, transform !important;
-  transition-duration: 520ms !important;
+  transition-duration: 360ms !important;
   transition-timing-function: cubic-bezier(.2,.75,.25,1) !important;
 }
 .editorial-project-grid > .project { will-change: transform, opacity; }
@@ -2933,7 +2985,7 @@ small { font-size: max(10px, .8em); }
     animation: none;
   }
   ::view-transition-new(root) {
-    animation: theme-symbiote-spread 760ms cubic-bezier(.68, 0, .22, 1) both;
+    animation: theme-symbiote-spread 600ms cubic-bezier(.68, 0, .22, 1) both;
     transform-origin: var(--theme-origin-x, 50vw) var(--theme-origin-y, 50vh);
   }
   @keyframes theme-symbiote-spread {
@@ -2969,10 +3021,21 @@ small { font-size: max(10px, .8em); }
 
 /* Mobile menu expands from the toggle's last pointer origin. */
 @media(max-width:800px){
-  .nav{clip-path:circle(0 at var(--menu-origin-x,50%) var(--menu-origin-y,0));transition:clip-path .42s cubic-bezier(.2,.75,.25,1);}
+  .nav{clip-path:circle(0 at var(--menu-origin-x,50%) var(--menu-origin-y,0));transition:clip-path .32s cubic-bezier(.65,0,.35,1);}
   .nav.open{clip-path:circle(160% at var(--menu-origin-x,50%) var(--menu-origin-y,0));}
 }
 .tech-constellation .tech-node{position:relative;isolation:isolate;}
 .tech-selection-pill{position:absolute;inset:-1px;border-radius:inherit;background:var(--dark);z-index:-1;pointer-events:none;}
-.tech-node.active{background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:var(--paper)!important;}
+.tech-node.active{background:transparent!important;border-color:transparent!important;box-shadow:none!important;color:#f7f5ef!important;}
 @media(prefers-reduced-motion:reduce){.nav{transition:none!important;}}
+@media (max-width: 800px) {
+  .terminal-form button { min-width:44px; min-height:44px; }
+}
+@media (hover: none) {
+  .map-node:hover,
+  .lifeops-arch-node:hover,
+  .lifetracker-arch-node:hover,
+  .homelab-phase7 .homelab-flow-node:hover,
+  .portfolio-theme-toggle:hover { transform:none !important; }
+  .rnn-photo-grid figure:hover .lifeops-gallery-image-button img { transform:none !important; }
+}

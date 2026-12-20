@@ -39,7 +39,7 @@ const archive = [
   { name: "Snake Game", category: "PYTHON / GAME DEVELOPMENT", description: "A classic arcade game built with Pygame.", image: "/images/snake-game.png", href: "https://github.com/ALmoSTGoD249/Snake-Game" }
 ];
 
-const reveal: Variants = { hidden: { opacity: 0, y: 28 }, visible: { opacity: 1, y: 0, transition: { duration: .7, ease: "easeOut" } } };
+const reveal: Variants = { hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: .42, ease: [0.16, 1, 0.3, 1] } } };
 
 export default function Home() {
   const visibleFeatured = featured;
@@ -178,7 +178,7 @@ export default function Home() {
     <main id="main-content">
       <div className="scroll-progress" aria-hidden="true" />
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <div className="topline"><span>SM<span className="topline-dot">.</span></span><span>KOLKATA, INDIA <i /> OPEN TO CLOUD / PLATFORM ROLES NOW</span><a className="topline-contact" href="mailto:soumadeepmaity2@gmail.com">CONTACT <ArrowUpRight size={12}/></a><button className="menu-toggle" type="button" onClick={toggleMenu} aria-label="Toggle menu" aria-expanded={menuOpen} aria-controls="primary-nav"><AnimatePresence mode="wait" initial={false}><motion.span className="menu-icon" key={menuOpen ? "close" : "menu"} initial={{ opacity: 0, rotate: menuOpen ? -45 : 45, scale: .82 }} animate={{ opacity: 1, rotate: 0, scale: 1 }} exit={{ opacity: 0, rotate: menuOpen ? 45 : -45, scale: .82 }} transition={{ duration: .18 }}>{menuOpen ? <X size={19}/> : <Menu size={19}/>}</motion.span></AnimatePresence></button></div>
+       <div className="topline"><span>SM<span className="topline-dot">.</span></span><span>KOLKATA, INDIA <i /> OPEN TO CLOUD / PLATFORM ROLES NOW</span><a className="topline-contact" href="mailto:soumadeepmaity2@gmail.com">CONTACT <ArrowUpRight size={12}/></a><button className="menu-toggle" type="button" onClick={toggleMenu} aria-label="Toggle menu" aria-expanded={menuOpen} aria-controls="primary-nav"><AnimatePresence mode="wait" initial={false}><motion.span className="menu-icon" key={menuOpen ? "close" : "menu"} initial={{ opacity: 0, rotate: menuOpen ? -35 : 35, scale: .9, filter: "blur(2px)" }} animate={{ opacity: 1, rotate: 0, scale: 1, filter: "blur(0px)" }} exit={{ opacity: 0, rotate: menuOpen ? 35 : -35, scale: .9, filter: "blur(2px)" }} transition={{ duration: .14, ease: [0.22, 1, 0.36, 1] }}>{menuOpen ? <X size={19}/> : <Menu size={19}/>}</motion.span></AnimatePresence></button></div>
       <nav ref={navRef} id="primary-nav" className={menuOpen ? "nav open" : "nav"}>
         <a className="wordmark" href="#top" onClick={closeMenu}>Soumyadeep Maity<span>®</span></a>
         <div className="navlinks">
@@ -194,7 +194,7 @@ export default function Home() {
         <div className="hero-orbit hero-orbit-one" aria-hidden="true"/><div className="hero-orbit hero-orbit-two" aria-hidden="true"/>
         <div className="hero-kicker"><span className="eyebrow-line"/> SOFTWARE · CLOUD · SYSTEMS · CURIOSITY</div>
         <div className="hero-title-wrap">
-          <motion.h1 initial={{ opacity: 0, y: 26 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .72, ease: [0.2, 0.75, 0.25, 1] }}>
+          <motion.h1 initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .5, ease: [0.16, 1, 0.3, 1] }}>
              Cloud systems<br/>built to <em>work.</em>
           </motion.h1>
           <motion.div className="hero-index" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .6 }}>
@@ -226,7 +226,7 @@ export default function Home() {
             <motion.article
               className={`project ${project.className}`}
               key={project.id}
-              transition={{ duration: .62, ease: [0.2, 0.75, 0.25, 1] }}
+              transition={{ duration: .42, ease: [0.16, 1, 0.3, 1] }}
               variants={reveal}
               initial="hidden"
               whileInView="visible"
@@ -375,10 +375,10 @@ export default function Home() {
       </section>
 
       <section className="archive-section" id="archive">
-        <div className="archive-head"><div><span className="eyebrow">09 / THE ARCHIVE</span><h2>Earlier <em>experiments.</em></h2></div><button className="archive-toggle" onClick={() => setArchiveOpen(!archiveOpen)} aria-expanded={archiveOpen}><AnimatePresence mode="wait" initial={false}><motion.span className="archive-toggle-label" aria-live="polite" key={archiveOpen ? "close" : "open"} initial={{ opacity: 0, y: 5, filter: "blur(3px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -5, filter: "blur(3px)" }} transition={{ duration: .16 }}>{archiveOpen ? "CLOSE ARCHIVE" : "EXPLORE ARCHIVE"}</motion.span></AnimatePresence><ArrowDownRight size={15}/></button></div>
+         <div className="archive-head"><div><span className="eyebrow">09 / THE ARCHIVE</span><h2>Earlier <em>experiments.</em></h2></div><button className="archive-toggle" onClick={() => setArchiveOpen(!archiveOpen)} aria-expanded={archiveOpen}><AnimatePresence mode="wait" initial={false}><motion.span className="archive-toggle-label" aria-live="polite" key={archiveOpen ? "close" : "open"} initial={{ opacity: 0, y: 3, filter: "blur(2px)" }} animate={{ opacity: 1, y: 0, filter: "blur(0px)" }} exit={{ opacity: 0, y: -3, filter: "blur(2px)" }} transition={{ duration: .12, ease: [0.16, 1, 0.3, 1] }}>{archiveOpen ? "CLOSE ARCHIVE" : "EXPLORE ARCHIVE"}</motion.span></AnimatePresence><ArrowDownRight size={15}/></button></div>
         <AnimatePresence initial={false}>
-          {archiveOpen && <motion.div id="archive-grid" className="archive-grid" initial={{ opacity: 0, y: 15, scale: .985, clipPath: "inset(0 0 100% 0 round 14px)" }} animate={{ opacity: 1, y: 0, scale: 1, clipPath: "inset(0 0 0% 0 round 0px)" }} exit={{ opacity: 0, y: -8, scale: .99, clipPath: "inset(0 0 100% 0 round 14px)" }} transition={{ duration: .48, ease: [0.2, 0.75, 0.25, 1] }}>
-          {archive.map((item, index) => <motion.a className="archive-card" href={item.href} target="_blank" rel="noreferrer" key={item.name} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: .32, delay: index * .055 }}><div className="archive-image"><Image src={item.image} alt={item.name} fill sizes="(max-width: 700px) 100vw, 25vw"/></div><div className="archive-card-meta"><span>{item.category}</span><ArrowUpRight size={14}/></div><h3>{item.name}</h3><p>{item.description}</p></motion.a>)}
+           {archiveOpen && <motion.div id="archive-grid" className="archive-grid" initial={{ opacity: 0, y: 9, scale: .99, clipPath: "inset(0 0 100% 0 round 10px)" }} animate={{ opacity: 1, y: 0, scale: 1, clipPath: "inset(0 0 0% 0 round 0px)" }} exit={{ opacity: 0, y: -5, scale: .995, clipPath: "inset(0 0 100% 0 round 10px)" }} transition={{ duration: .3, ease: [0.16, 1, 0.3, 1] }}>
+           {archive.map((item, index) => <motion.a className="archive-card" href={item.href} target="_blank" rel="noreferrer" key={item.name} initial={{ opacity: 0, y: 7 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -4 }} transition={{ duration: .2, delay: index * .035, ease: "easeOut" }}><div className="archive-image"><Image src={item.image} alt={item.name} fill sizes="(max-width: 700px) 100vw, 25vw"/></div><div className="archive-card-meta"><span>{item.category}</span><ArrowUpRight size={14}/></div><h3>{item.name}</h3><p>{item.description}</p></motion.a>)}
         </motion.div>}
         </AnimatePresence>
       </section>
