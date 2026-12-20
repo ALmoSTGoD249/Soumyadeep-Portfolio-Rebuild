@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import { motion, type Variants } from "framer-motion";
 import { ArrowDownRight, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Radio, Cpu, Layers3, MapPin, Terminal as TerminalIcon } from "lucide-react";
 import SystemStatus from "./components/system-status";
@@ -79,7 +79,27 @@ export default function Home() {
     setTerminalInput("");
   };
 
+  const moveHeroParallax = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType !== "mouse" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    const hero = event.currentTarget;
+    hero.style.setProperty("--hero-x", `${x * 20}px`);
+    hero.style.setProperty("--hero-y", `${y * 20}px`);
+    hero.style.setProperty("--hero-tilt-x", `${x * 3}deg`);
+    hero.style.setProperty("--hero-tilt-y", `${y * 2.5}deg`);
+    hero.style.setProperty("--hero-depth", `${Math.abs(x) + Math.abs(y)}px`);
+  };
 
+  const resetHeroParallax = (event: ReactPointerEvent<HTMLElement>) => {
+    const hero = event.currentTarget;
+    hero.style.setProperty("--hero-x", "0px");
+    hero.style.setProperty("--hero-y", "0px");
+    hero.style.setProperty("--hero-tilt-x", "0deg");
+    hero.style.setProperty("--hero-tilt-y", "0deg");
+    hero.style.setProperty("--hero-depth", "0px");
+  };
 
   useEffect(() => {
     const scroll = () => {
@@ -141,7 +161,7 @@ export default function Home() {
         <a className="nav-cta" href="mailto:soumadeepmaity2@gmail.com">LET’S TALK <ArrowUpRight size={14}/></a>
       </nav>
 
-      <section className="hero" id="top">
+      <section className="hero" id="top" onPointerMove={moveHeroParallax} onPointerLeave={resetHeroParallax}>
         <div className="hero-orbit hero-orbit-one" aria-hidden="true"/><div className="hero-orbit hero-orbit-two" aria-hidden="true"/>
         <div className="hero-kicker"><span className="eyebrow-line"/> SOFTWARE · CLOUD · SYSTEMS · CURIOSITY</div>
         <div className="hero-title-wrap">
