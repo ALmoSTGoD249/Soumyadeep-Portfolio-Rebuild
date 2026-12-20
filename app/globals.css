@@ -2548,10 +2548,111 @@ html[data-theme="light"] .manifesto .manifesto-text em { color: var(--accent) !i
 html[data-theme="light"] .section-heading p, html[data-theme="light"] .project-info p,
 html[data-theme="light"] .about-copy p, html[data-theme="light"] .capability p,
 html[data-theme="light"] .archive-card p, html[data-theme="light"] .experience-role p,
-html[data-theme="light"] .case-study p { color: #575d53 !important; }
+html[data-theme="light"] .case-hero-note p { color: #575d53 !important; }
 html[data-theme="light"] .portfolio-theme-toggle {
   background: #f7f5ef; color: #292b26; border-color: #d9dcd2;
 }
+/* Light theme contrast and surface pass. Keep dark feature panels dark,
+   while restoring ink-level text and quiet borders everywhere else. */
+html[data-theme="light"] {
+  --accent: #5f774d;
+  --signal: #b44432;
+}
+html[data-theme="light"] .hero-intro p,
+html[data-theme="light"] .hero-bottom p,
+html[data-theme="light"] .project-info p,
+html[data-theme="light"] .section-heading p,
+html[data-theme="light"] .about-copy p,
+html[data-theme="light"] .capability p,
+html[data-theme="light"] .archive-card p,
+html[data-theme="light"] .experience-role p,
+html[data-theme="light"] .case-hero-note p {
+  color: #53594f !important;
+}
+html[data-theme="light"] .hero-proof span { color: #666d60; }
+html[data-theme="light"] .hero-proof strong { color: #292b26; }
+html[data-theme="light"] .hero-primary { background: #5f774d; border-color: #5f774d; color: #fff; }
+html[data-theme="light"] .hero-primary:hover { background: #4f663f; border-color: #4f663f; }
+html[data-theme="light"] .hero-secondary { border-color: #aab1a3; color: #292b26; }
+html[data-theme="light"] .hero-secondary:hover { border-color: #5f774d; color: #4f663f; }
+html[data-theme="light"] .project-action,
+html[data-theme="light"] .text-link,
+html[data-theme="light"] .archive-toggle,
+html[data-theme="light"] .homelab-promo > a { color: #526b42 !important; }
+html[data-theme="light"] .tags span,
+html[data-theme="light"] .career-tags span,
+html[data-theme="light"] .case-stack span {
+  border-color: #c5ccbd !important;
+  color: #454c41 !important;
+}
+html[data-theme="light"] .tech-constellation .tech-node {
+  background: #faf9f4 !important;
+  color: #292b26 !important;
+  border-color: #bfc8b6 !important;
+}
+html[data-theme="light"] .tech-constellation .tech-node.active {
+  background: #5f774d !important;
+  color: #fff !important;
+  border-color: #5f774d !important;
+}
+html[data-theme="light"] .tech-related a {
+  background: #faf9f4;
+  border-color: #bfc8b6;
+  color: #343a31;
+}
+html[data-theme="light"] .tech-related a:hover { color: #405834; border-color: #5f774d; }
+html[data-theme="light"] .tech-detail h2,
+html[data-theme="light"] .case-study .case-title-row h1,
+html[data-theme="light"] .case-study h2,
+html[data-theme="light"] .case-study h3 { color: #292b26 !important; }
+html[data-theme="light"] .case-study .case-title-row h1 span,
+html[data-theme="light"] .case-study h2 em { color: #5f774d !important; }
+html[data-theme="light"] .case-study .case-overview p,
+html[data-theme="light"] .case-study .case-design-copy > p,
+html[data-theme="light"] .case-study .case-architecture-content > p,
+html[data-theme="light"] .case-study .case-capability > p,
+html[data-theme="light"] .case-study .homelab-explorer-content > p {
+  color: #53594f !important;
+}
+html[data-theme="light"] .case-study .case-problem p,
+html[data-theme="light"] .case-study .case-reflection p,
+html[data-theme="light"] .case-study .case-footer p {
+  color: #d0d6c9 !important;
+}
+html[data-theme="light"] .case-study .case-section-index,
+html[data-theme="light"] .case-study .case-kicker,
+html[data-theme="light"] .case-study .case-eyebrow { color: #59664e !important; }
+html[data-theme="light"] .case-study .case-problem .case-section-index,
+html[data-theme="light"] .case-study .case-reflection .case-section-index,
+html[data-theme="light"] .case-study .case-problem .case-eyebrow,
+html[data-theme="light"] .case-study .case-reflection .case-eyebrow,
+html[data-theme="light"] .case-study .case-footer .case-eyebrow { color: #b6c5a5 !important; }
+html[data-theme="light"] .case-facts dd { color: #292b26; }
+html[data-theme="light"] .case-facts dt { color: #526b42; }
+html[data-theme="light"] .case-study .case-footer h2,
+html[data-theme="light"] .case-study .case-footer h2 em { color: #f0f2eb !important; }
+html[data-theme="light"] .case-study .case-problem h2,
+html[data-theme="light"] .case-study .case-reflection h2,
+html[data-theme="light"] .case-study .rnn-photo-section h2 {
+  color: #f0f2eb !important;
+}
+html[data-theme="light"] .case-study .case-problem h2 em,
+html[data-theme="light"] .case-study .case-reflection h2 em,
+html[data-theme="light"] .case-study .rnn-photo-section h2 em {
+  color: #a8bc92 !important;
+}
+html[data-theme="light"] .case-study .case-footer-link,
+html[data-theme="light"] .case-study .case-topline .case-back { color: #59614f !important; }
+html[data-theme="light"] .case-study .case-footer .case-footer-link { color: #e5e9de !important; }
+html[data-theme="light"] .case-study .lifeops-screen-gallery:not(.lifetracker-screen-gallery) h2,
+html[data-theme="light"] .case-study .lifeops-screen-gallery:not(.lifetracker-screen-gallery) h3 {
+  color: #f0f2eb !important;
+}
+html[data-theme="light"] .case-study .lifeops-screen-gallery:not(.lifetracker-screen-gallery) h2 em,
+html[data-theme="light"] .case-study .lifeops-screen-gallery:not(.lifetracker-screen-gallery) h3 em {
+  color: #a8bc92 !important;
+}
+html[data-theme="light"] .capability:hover { background: #e3e8dd !important; }
 @media (max-width: 460px) {
   .hero-actions { align-items: stretch; }
   .hero-primary, .hero-secondary { min-height: 46px; }
